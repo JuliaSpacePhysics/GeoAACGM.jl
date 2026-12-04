@@ -25,13 +25,13 @@ mlat, mlon, r = geod2aacgm(glat, glon, height, dt)
 MLT depends on the magnetic coordinate system, not just on position and time:
 
 ```julia
-using GeoCotrans: get_mlt
+using GeoCotrans: GEO, magnetic_local_time
 
 t = DateTime(2021, 4, 20, 0, 56)
 r = [1359.9, 2960.5, -5988.8]  # GEO [km], L≈7.2 nightside
 
 aacgm_mlt(r, t)  # 3.29 h, AACGM
-get_mlt(r, t)    # 4.39 h, centered dipole
+magnetic_local_time(GEO(r), t)  # 4.39 h, centered dipole
 ```
 
 ## What is AACGM?

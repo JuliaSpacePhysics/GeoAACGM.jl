@@ -142,24 +142,21 @@ function geod2aacgm(lat, lon, height, time...)
     return geoc2aacgm(geod2geoc(lat, lon, height)..., time...)
 end
 
-"""
-    geod2geo(lat, lon, height)
+# Convert geodetic coordinates `(lat [deg], lon [deg], height [km])` 
+# to geocentric geographic Cartesian coordinates `(x [km], y [km], z [km])`.
+geod2geo(lat, lon, height) = gdz2car(lat, lon, height) * RE
 
-Convert geodetic coordinates `(lat [deg], lon [deg], height [km])` 
-to geocentric geographic Cartesian coordinates `(x [km], y [km], z [km])`.
-"""
-geod2geo(lat, lon, height) = geoc2geo(geod2geoc(lat, lon, height)...)
-
-sph2geoc(sph) = (90 - rad2deg(sph[2]), rad2deg(sph[3]), sph[1] * R🜨 - R🜨)
-
-geoc2geo(lat, lon, alt) = sphd2car(alt + RE, 90 - lat, lon)
+geoc2geo(lat, lon, alt) = sph2car(alt + RE, deg2rad(90 - lat), deg2rad(lon))
 
 """
     geod2geoc(lat, lon, alt)
 
 Convert geodetic coordinates to geocentric coordinates.
 """
-geod2geoc(lat, lon, alt) = sph2geoc(gdz2sph(lat, lon, alt))
+function geod2geoc(lat, lon, alt)
+    r, θ, _ = gdz2sph(lat, lon, alt)
+    return 90 - rad2deg(θ), lon, (r - 1) * RE
+end
 
 """
     geo2aacgm(x, y, z, time)
@@ -168,8 +165,8 @@ Convert `(x [km], y [km], z [km])` in **geocentric geographic** (cartesian) coor
 `(mlat [deg], mlon [deg], r [Earth radii])` in AACGM coordinate.
 """
 function geo2aacgm(x, y, z, time)
-    r, lati, longi = car2sphd(x, y, z)
-    return geoc2aacgm(90 - lati, longi, r - RE, time)
+    r, θ, φ = car2sph(x, y, z)
+    return geoc2aacgm(90 - rad2deg(θ), rad2deg(φ), r - RE, time)
 end
 
 geo2aacgm(𝐫, time) = geo2aacgm(𝐫[1], 𝐫[2], 𝐫[3], time)
@@ -181,4 +178,4 @@ geo2aacgm(𝐫, time) = geo2aacgm(𝐫[1], 𝐫[2], 𝐫[3], time)
 Convert geocentric coordinates to geodetic coordinates 
 `(lat_geod [deg], lon [deg], height [km])`.
 """
-geoc2geod(lat, lon, hgt) = car2gdz(geoc2geo(lat, lon, hgt); scale = 1.0)
+geoc2geod(lat, lon, hgt) = car2gdz(geoc2geo(lat, lon, hgt) / RE)
