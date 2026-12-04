@@ -13,7 +13,7 @@
     @test _approx(geoc2aacgm(lat, lon, hgt, dt), (47.595365, 56.631654, 1.178145), atol = 1.0e-6)
 
     geo = GeoAACGM.geod2geo(lat, lon, hgt)
-    @test geo == [4836.26229836558, -2102.8666958863614, 5336.008465615027]
+    @test geo ≈ [4836.26229836558, -2102.8666958863614, 5336.008465615027] atol = 1e-10
     @test _approx(GeoAACGM.geo2aacgm(geo, dt), c_geod2aacgm_result, atol = 1.0e-4)
 
     # AACGM to geodetic
@@ -63,7 +63,7 @@ end
     latlonhgt = (lat, lon, hgt)
     truth = (45.33670316139694, -23.5, 1131.097495059469)
     geoc = geod2geoc(lat, lon, hgt)
-    @test geoc == truth
+    @test _approx(geoc, truth; atol = 1e-10)
     @test _approx(geoc2geod(geoc...), latlonhgt)
 end
 

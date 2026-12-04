@@ -57,8 +57,8 @@ function get_coefficients(time::DateTime)
     g2a0, a2g0, dg2a, da2g = @inbounds coefs_lookup[i]
     t0, tf = @inbounds COEF_EPOCHS[i], COEF_EPOCHS[i + 1]
     ratio = (time - t0) / (tf - t0)
-    g2a = LinearInterp(g2a0, dg2a, ratio)
-    a2g = LinearInterp(a2g0, da2g, ratio)
+    g2a = LazyPoly((g2a0, dg2a), ratio)
+    a2g = LazyPoly((a2g0, da2g), ratio)
     return g2a, a2g
 end
 

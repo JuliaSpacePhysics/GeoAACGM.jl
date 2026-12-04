@@ -38,8 +38,8 @@ using Dates: AbstractTime
 using LinearAlgebra
 using StaticArrays: SA, SVector, MVector
 using TimeseriesUtilities: mapsamples, tdimnum, times
-using GeoCotrans: gdz2sph, car2gdz, car2sphd, sphd2car, R🜨
-using GeoCotrans: gei2geo, LinearInterp, sun_gei
+using GeoCotrans: gdz2sph, gdz2car, car2gdz, car2sph, sph2car, RE
+using GeoCotrans: gei2geo, GSE, GEO, transform, LazyPoly
 
 include("constants.jl")
 include("harmonics.jl")
