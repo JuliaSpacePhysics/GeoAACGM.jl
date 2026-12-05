@@ -37,7 +37,7 @@ using Dates
 using Dates: AbstractTime
 using LinearAlgebra
 using StaticArrays: SA, SVector, MVector
-using TimeseriesUtilities: mapsamples, tdimnum, times
+using TimeseriesUtilities: mapsamples, times
 using GeoCotrans: gdz2sph, gdz2car, car2gdz, car2sph, sph2car, RE
 using GeoCotrans: gei2geo, GSE, GEO, transform, LazyPoly
 
@@ -64,11 +64,8 @@ gei2aacgm(x, y, z, time) = geo2aacgm(gei2geo(SA[x, y, z], time)..., time)
 for op in (:geo2aacgm, :gei2aacgm, :geod2aacgm, :aacgm2geoc, :aacgm2geod)
     @eval $op(𝐫::AbstractVector, time) = SVector{3}($op(𝐫[1], 𝐫[2], 𝐫[3], time))
     @eval $op(A::AbstractMatrix; dim = nothing) = $op(A, times(A, dim); dim)
-    @eval $op(A::AbstractMatrix, times; dim = nothing) = mapsamples($op, A, times; dim = _sampledim(A, dim))
+    @eval $op(A::AbstractMatrix, times; dim = nothing) = mapsamples($op, A, times; dim)
 end
-
-# plain matrices stack samples as columns; keyed containers (e.g. DimArray) declare their time dimension
-_sampledim(A, dim) = @something dim tdimnum(A) 2
 
 include("workload.jl")
 
