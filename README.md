@@ -20,6 +20,19 @@ mlat, mlon, r = geoc2aacgm(glat, glon, height, dt)
 mlat, mlon, r = geod2aacgm(glat, glon, height, dt)
 ```
 
+## Many samples
+
+Matrix inputs need `dim`, the dimension along which samples are stacked, with one time per sample or a single time for all:
+
+```julia
+A = [4836.3 4900.0; -2102.9 -2000.0; 5336.0 5300.0]  # GEO [km], one sample per column
+ts = [DateTime(1990), DateTime(2000)]
+
+geo2aacgm(A, ts; dim = 2)  # 3×2 matrix, rows mlat, mlon, r
+```
+
+Containers that carry their times (e.g. `DimArray`) need neither: `geo2aacgm(A)`.
+
 ## Magnetic local time
 
 MLT depends on the magnetic coordinate system, not just on position and time:
