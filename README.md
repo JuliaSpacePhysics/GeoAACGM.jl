@@ -8,7 +8,7 @@ Pure Julia implementation of Altitude-Adjusted Corrected Geomagnetic (AACGM) coo
 ## Quick Start
 
 ```julia
-using Pkg; Pkg.add("LibAACGM")
+using Pkg; Pkg.add("GeoAACGM")
 using GeoAACGM
 using Dates
 
@@ -42,7 +42,7 @@ GeoAACGM implements fast Shepherd (2014) spherical harmonic coefficient approxim
 
 ## Notes
 
-Check [`shepherd2014_comparison.jl`](docs/examples/shepherd2014_comparison.jl) for Shepherd-style comparison plots between coefficient approximation and direct `GeoCotrans.trace` field-line tracing.
+Check [`shepherd2014_comparison.jl`](examples/shepherd2014_comparison.jl) for Shepherd-style comparison plots between coefficient approximation and direct `GeoCotrans.trace` field-line tracing.
 
 Full API map `@doc(GeoAACGM)` or [documentation](https://juliaspacephysics.github.io/GeoAACGM.jl). 
 A Julia wrapper `LibAACGM` for the [AACGM-v2 C library](https://superdarn.thayer.dartmouth.edu/aacgm.html) is available under the [`LibAACGM`](./LibAACGM) directory.
